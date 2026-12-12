@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Send It</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Send It"><meta name="theme-color" content="#0a0a0c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#0a0a0c;--sf:#17171c;--sf2:#22222a;--tx:#fff;--mu:#8e8e9a;--ac:#c6ff00;--ac2:#ff5a1f;--on:#0a0a0c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f1;--sf:#fff;--sf2:#e6e6e0;--tx:#111;--mu:#666;--ac:#3a5c00;--on:#fff;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0a0a0c;--sf:#17171c;--sf2:#22222a;--tx:#fff;--mu:#8e8e9a;--ac:#c6ff00;--on:#0a0a0c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:500 15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:auto;position:relative}
+#v{flex:1;position:relative;overflow:hidden;min-height:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+h2{font:900 26px/1 system-ui;letter-spacing:-.04em;text-transform:uppercase}
+nav{display:flex;background:var(--sf);border-top:1px solid var(--sf2)}
+nav button{flex:1;padding:9px 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:.04em}
+nav button i{font-style:normal;font-size:21px}nav button.on{color:var(--ac)}
+nav button.plus i{background:var(--ac2);color:#fff;border-radius:12px;width:44px;line-height:30px;font-weight:900}
+.pb{position:absolute;top:10px;right:10px;z-index:9;width:40px;height:40px;border-radius:50%;background:rgba(20,20,24,.75);backdrop-filter:blur(8px);font-size:20px;border:2px solid var(--ac);color:#fff}
+.pg{height:100%;overflow:auto;padding:14px 14px 24px}.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-right:48px}
+.btn{background:var(--ac);color:var(--on);font-weight:900;padding:11px 18px;border-radius:12px;text-transform:uppercase;letter-spacing:.02em}
+.btn.o{background:var(--ac2);color:#fff}.btn.g{background:var(--sf2);color:var(--tx)}.btn.s{padding:7px 12px;font-size:12px}
+.inp{width:100%;background:var(--sf);border:2px solid var(--sf2);border-radius:12px;padding:11px 13px;outline:0}.inp:focus{border-color:var(--ac)}
+.card{background:var(--sf);border-radius:16px;padding:13px;margin-bottom:12px}.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:9px}
+.row{display:flex;align-items:center;gap:11px;padding:9px 4px;border-radius:12px}.row.h{cursor:pointer}.row .g{flex:1;min-width:0}.row small{color:var(--mu);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;font-size:22px;flex:none;border:2px solid var(--ac)}
+.dot{background:var(--ac2);color:#fff;border-radius:99px;font-size:11px;font-weight:900;padding:2px 7px}
+.feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
+.sd{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:var(--g);color:#fff;user-select:none}
+.sd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sd:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.75));pointer-events:none}
+.ov{position:absolute;left:8%;right:8%;top:38%;text-align:center;font:900 30px/1.05 system-ui;text-transform:uppercase;text-shadow:0 2px 12px #000;z-index:2;pointer-events:none;word-break:break-word}
+.side{position:absolute;right:10px;bottom:96px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.side button{color:#fff;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:12px;text-shadow:0 1px 6px #000}.side i{font-style:normal;font-size:32px}.side .on i{filter:drop-shadow(0 0 8px var(--ac2))}
+.meta{position:absolute;left:12px;right:80px;bottom:18px;z-index:3;display:flex;gap:10px;text-shadow:0 1px 6px #000}.meta em{font-style:normal;color:var(--ac);font-weight:900}.meta p{font-weight:500}
+.safe{position:absolute;top:10px;left:10px;right:58px;z-index:8;background:rgba(255,90,31,.95);color:#fff;border-radius:12px;padding:8px 10px;font-size:12px;display:flex;gap:8px;align-items:center}.safe button{color:#fff;font-weight:900;font-size:16px}
+.burst{position:fixed;font-size:84px;pointer-events:none;z-index:50;transform:translate(-50%,-50%);animation:bu .8s ease-out forwards}
+@keyframes bu{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}40%{transform:translate(-50%,-70%) scale(1.2)}100%{transform:translate(-50%,-160%) scale(1);opacity:0}}
+.bk{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--sf);width:100%;max-width:520px;max-height:75%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.ml{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.b{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--sf2);align-self:flex-start;word-break:break-word}.b.me{align-self:flex-end;background:var(--ac);color:var(--on);font-weight:700}
+.b.dr{border:2px dashed var(--ac2);background:transparent;color:var(--tx)}.b.ph{background:var(--ac2);color:#fff;font-weight:800}
+.cp{display:flex;gap:6px;padding:8px;background:var(--sf);align-items:center}.cp .inp{flex:1}
+.chip{display:inline-block;background:var(--sf2);border-radius:99px;padding:6px 12px;margin:0 6px 6px 0;font-weight:800;font-size:13px}.chip.on{background:var(--ac);color:var(--on)}
+.mp{position:absolute;inset:0;touch-action:none;background:#11131a}.mp svg{width:100%;height:100%;display:block}
+.mc{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;background:var(--sf);border-radius:18px;padding:12px;border:2px solid var(--ac)}
+.ct{position:absolute;left:10px;top:10px;z-index:6;display:flex;gap:8px;align-items:center}
+.ct>*{box-shadow:0 2px 10px rgba(0,0,0,.5)}.zm{position:absolute;right:10px;bottom:90px;z-index:6;display:flex;flex-direction:column;gap:6px}.zm button{width:40px;height:40px;border-radius:12px;background:var(--sf);font-size:20px;font-weight:900}
+.cam{position:relative;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:9/14;max-height:52vh;margin:0 auto 10px}.cam video{width:100%;height:100%;object-fit:cover}
+.tm{position:absolute;top:10px;left:10px;background:var(--ac2);color:#fff;border-radius:99px;padding:3px 10px;font-weight:900;font-size:12px}
+.tg{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;z-index:99;font-weight:800;max-width:90%;text-align:center}
+.ob{position:absolute;inset:0;z-index:30;background:var(--bg);padding:26px 20px;overflow:auto}.ob h1{font:900 44px/.95 system-ui;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:8px}.ob h1 span{color:var(--ac)}
+.em{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.em button{font-size:28px;width:52px;height:52px;border-radius:50%;background:var(--sf2);border:3px solid transparent}.em button.on{border-color:var(--ac)}
+.tw{display:flex;align-items:center;gap:10px;justify-content:space-between}.sw{width:52px;height:30px;border-radius:99px;background:var(--sf2);position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--mu);transition:.2s}.sw.on{background:var(--ac)}.sw.on:after{left:25px;background:var(--on)}
+.qr{background:#fff;border-radius:14px;padding:8px;width:176px;margin:10px auto 0}.qr svg{display:block;width:100%;height:auto}
+</style></head><body>
+<div id="app"><div id="v"></div>
+<nav id="nav"><button data-t="chat"><i>💬</i>Chat</button><button data-t="sends" class="on"><i>🔥</i>Reels</button><button data-t="create" class="plus"><i>+</i>Create</button></nav></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now(),pair=(a,b)=>[a,b].sort().join('_'),rid=()=>Math.random().toString(36).slice(2,9)+now().toString(36);
+const surl=u=>/^(\/_blob\/|https:\/\/)/.test(u||'')?u:'';
+const TAGS=['#FirstTry','#FullSend','#NoFear','#Dare','#Parkour','#WaterWild','#Skate'],EMO=['🦊','🐯','🦅','🐺','🦈','🐲','🤖','👽'],COL=['#ff5a1f','#c6ff00','#00e5ff','#ff2d95','#ffd400','#8a5cff'];
+const DARES=['Learn a new trick safely in one day 🛹','Cold plunge for 30 seconds 🧊','First-try trick shot 🎯','Ride a trail you’ve never ridden 🚵','Beat my time, wear your helmet 🪖'];
+let db,user,uid,me,P={},S=[],H=[],C=[],M=[],F=[],tab='sends',chatWith=null,muted=true,safeOff=false,ephOn=false,cmId=null,focusSend=null,clip=null,stream=null,rec=null,tag=TAGS[0],ox=0,oy=0,zoom=1,selPin=null,pos=null,lastW=0,booted=false;
+const K={},R={},APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+function toast(t){const e=document.createElement('div');e.className='tg';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2400)}
+function sheet(h){closeSheet();const b=document.createElement('div');b.className='bk';b.id='bk';b.innerHTML='<div class="sh" id="sh">'+h+'</div>';b.onclick=e=>{if(e.target===b){cmId=null;closeSheet()}};document.body.append(b)}
+const closeSheet=()=>$('#bk')?.remove();
+const av=(p,s)=>`<span class="av" style="background:${esc(p?.c||'#333')};${s||''}">${esc(p?.e||'👤')}</span>`;
+const grad=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return`linear-gradient(160deg,hsl(${h} 80% 35%),hsl(${(h+60)%360} 90% 12%))`};
+const myF=()=>F.filter(f=>f.a===uid||f.b===uid),oth=f=>f.a===uid?f.b:f.a,fOk=()=>myF().filter(f=>f.st==='ok');
+const ago=t=>{const m=Math.round((now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+
+/* ---------- boot (Firebase) ---------- */
+let auth,storage,profLoaded=false,shown=false,amode='up';
+const assets={upload:async b=>{const ty=b.type||'video/mp4',r=storage.ref(`reels/${uid}/${rid()}.${ty.includes('webm')?'webm':'mp4'}`);await r.put(b,{contentType:ty});return{url:await r.getDownloadURL()}}};
+function authUI(){$('#au')?.remove();const d=document.createElement('div');d.className='ob';d.id='au';
+  d.innerHTML=`<h1>Send<br><span>It.</span></h1><p style="color:var(--mu);margin-bottom:16px">Try it. Film it. Send it.</p><input class="inp" id="aem" type="email" placeholder="Email" autocomplete="email" style="margin-bottom:8px"><input class="inp" id="apw" type="password" placeholder="Password (6+ characters)" autocomplete="${amode==='up'?'new-password':'current-password'}">
+  <button class="btn" id="ab" style="width:100%;margin-top:12px">${amode==='up'?'Sign up':'Log in'}</button><button class="btn g" id="gg" style="width:100%;margin-top:8px">Continue with Google</button>
+  <p style="margin-top:16px;color:var(--mu)"><a id="sw2" style="color:var(--ac);font-weight:800;cursor:pointer">${amode==='up'?'Have an account? Log in':'New here? Sign up'}</a> · <a id="fp" style="cursor:pointer">Forgot password</a></p><p id="ae" style="color:var(--ac2);margin-top:8px"></p>`;
+  $('#app').append(d);const err=e=>$('#ae').textContent=(e.message||'Something went wrong').replace('Firebase: ','');
+  $('#ab').onclick=()=>{const e=$('#aem').value.trim(),p=$('#apw').value;(amode==='up'?auth.createUserWithEmailAndPassword(e,p):auth.signInWithEmailAndPassword(e,p)).catch(err)};
+  $('#gg').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err);
+  $('#sw2').onclick=()=>{amode=amode==='up'?'in':'up';authUI()};
+  $('#fp').onclick=()=>{const e=$('#aem').value.trim();if(!e)return err({message:'Enter your email first'});auth.sendPasswordResetEmail(e).then(()=>toast('Reset email sent'),err)}}
+(function(){
+  if(!window.firebase||!window.FIREBASE_CONFIG||/PASTE/.test(JSON.stringify(window.FIREBASE_CONFIG))){$('#v').innerHTML='<div class="pg"><h2>Almost there</h2><p style="color:var(--mu);margin-top:8px">Paste your Firebase keys into firebase-config.js. See SETUP.md.</p></div>';return}
+  firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();
+  navigator.serviceWorker?.register('sw.js').catch(()=>{});
+  auth.onAuthStateChanged(u=>{if(!u){$('#v').innerHTML='';authUI();return}$('#au')?.remove();if(booted)return;uid=u.uid;booted=true;start()})})();
+function sub2(c,f1,f2,cb){let A=[],B=[];const m=()=>{const o={};[...A,...B].forEach(x=>o[x.id]=x);cb(Object.values(o));upd()},mk=(f,set)=>db.collection(c).where(f,'==',uid).onSnapshot(q=>{set(q.docs.map(d=>({id:d.id,...d.data()})));m()},e=>console.error(c,e));mk(f1,x=>A=x);mk(f2,x=>B=x)}
+function start(){
+  const sub=(c,cb,q)=>(q?q(db.collection(c)):db.collection(c)).onSnapshot(q=>{cb(q.docs.map(d=>({id:d.id,...d.data()})));upd()},e=>console.error(c,e));
+  sub('profiles',a=>{P=Object.fromEntries(a.map(x=>[x.id,x]));me=P[uid]||null;profLoaded=true});
+  sub('sends',a=>S=a.sort((x,y)=>y.t-x.t),c=>c.orderBy('t','desc').limit(60));sub('hype',a=>H=a);sub('comments',a=>C=a.sort((x,y)=>x.t-y.t));
+  sub2('msgs','f','to',a=>M=a.sort((x,y)=>x.t-y.t));sub2('friends','a','b',a=>F=a)}
+function upd(){if(!booted||!profLoaded)return;if(!me){onboard();return}$('#ob')?.remove();if(!shown){shown=true;go('sends')}R[tab]?.();if(cmId)refCm()}
+function go(t){tab=t;chatWith=null;stopCam();$('#v').innerHTML=K[t]();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));R[t]?.()}
+const pbtn='<button class="pb" data-a="prof">👤</button>';
+
+/* ---------- onboarding ---------- */
+let ob={n:'',e:EMO[0],c:COL[0]};
+function onboard(){if($('#ob'))return;const d=document.createElement('div');d.className='ob';d.id='ob';
+  d.innerHTML=`<h1>Send<br><span>It.</span></h1><p style="color:var(--mu);margin-bottom:16px">Try it. Film it. Send it. Stay safe and follow local laws.</p>
+  <label>Pick a username</label><input class="inp" id="un" maxlength="16" placeholder="fullsend_frank" autocomplete="off" style="margin:6px 0 12px">
+  <label>Pick your avatar</label><div class="em" id="ea">${EMO.map(e=>`<button data-e="${e}" class="${e===ob.e?'on':''}">${e}</button>`).join('')}</div>
+  <div class="em" id="ca">${COL.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===ob.c?'on':''}"></button>`).join('')}</div>
+  <button class="btn" id="go" style="width:100%;margin-top:10px">Let’s go</button><p id="er" style="color:var(--ac2);margin-top:8px"></p>`;
+  $('#app').append(d);
+  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e){ob.e=b.dataset.e;$$('#ea button').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.c){ob.c=b.dataset.c;$$('#ca button').forEach(x=>x.classList.toggle('on',x===b))}
+    if(b.id==='go'){const n=$('#un').value.trim().replace(/^@/,'');if(!/^[\w.]{3,16}$/.test(n))return $('#er').textContent='3-16 letters, numbers, _ or .';
+      if(Object.values(P).some(p=>(p.n||'').toLowerCase()===n.toLowerCase()))return $('#er').textContent='That name is taken';
+      db.doc('profiles/'+uid).set({n,e:ob.e,c:ob.c,ghost:false,t:now()}).catch(()=>toast('Could not save'))}}}
+
+/* ---------- Reels feed ---------- */
+K.sends=()=>`<div class="feed" id="feed"></div>${pbtn}${safeOff?'':'<div class="safe" id="sf"><span>⚠️ Stay safe. Use protective gear, know your limits, follow local laws.</span><button data-a="sf">✕</button></div>'}`;
+const card=s=>{const p=P[s.u]||{};return`<article class="sd" data-id="${esc(s.id)}" style="--g:${grad(s.id)}">${surl(s.url)?`<video src="${esc(surl(s.url))}" loop playsinline muted preload="metadata"></video>`:''}<div class="ov">${esc(s.ov)}</div>
+<div class="side"><button data-a="hype"><i>🔥</i><b class="hc">0</b></button><button data-a="cm"><i>💬</i><b class="cc">0</b></button><button data-a="ch"><i>⚡</i><b>Dare</b></button></div>
+<div class="meta">${av(p)}<div><b>@${esc(p.n||'rider')}</b> <em>${esc(s.tag)}</em><p>${esc(s.cap)}</p></div></div></article>`};
+R.sends=()=>{const f=$('#feed');if(!f)return;const k=S.map(s=>s.id).join();
+  if(f.dataset.k!==k){f.dataset.k=k;f.innerHTML=S.length?S.map(card).join(''):`<div class="sd" style="--g:${grad('x')};display:grid;place-items:center;text-align:center;padding:30px"><div style="z-index:3"><div style="font-size:64px">🔥</div><h2>No Reels yet</h2><p style="margin:8px 0 16px">Be the first to try something new.</p><button class="btn o" data-a="mk">Create a Reel</button></div></div>`;watch()}
+  $$('.sd[data-id]').forEach(el=>{const id=el.dataset.id;el.querySelector('.hc').textContent=H.filter(h=>h.s===id).length;el.querySelector('.cc').textContent=C.filter(c=>c.s===id).length;el.querySelector('[data-a=hype]').classList.toggle('on',H.some(h=>h.s===id&&h.u===uid))});
+  if(focusSend){$(`.sd[data-id="${focusSend}"]`)?.scrollIntoView();focusSend=null}};
+let io;function watch(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;v.muted=muted;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.6});$$('.sd').forEach(e=>io.observe(e))}
+function burst(e){const b=document.createElement('div');b.className='burst';b.textContent='🔥';b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';document.body.append(b);setTimeout(()=>b.remove(),850)}
+const setHype=(id,on)=>{const d=db.doc('hype/'+id+'_'+uid);(on?d.set({s:id,u:uid}):d.delete()).catch(()=>toast('Could not react'))};
+let lt=0,tt;
+function tapSend(el,e){const n=now();if(n-lt<320){clearTimeout(tt);lt=0;burst(e);const id=el.dataset.id;if(id&&!H.some(h=>h.s===id&&h.u===uid))setHype(id,true)}else{lt=n;tt=setTimeout(()=>{muted=!muted;$$('.sd video').forEach(v=>v.muted=muted);toast(muted?'🔇 Muted':'🔊 Sound on')},320)}}
+function openCm(id){cmId=id;sheet('<h2 style="margin-bottom:10px">Comments</h2><div id="cl"></div><div class="cp" style="padding:8px 0 0"><input class="inp" id="ci" maxlength="200" placeholder="Hype them up…"><button class="btn s" data-a="cmsend">Post</button></div>');refCm()}
+function refCm(){const l=$('#cl');if(!l)return;const a=C.filter(c=>c.s===cmId);l.innerHTML=a.length?a.map(c=>`<div class="row">${av(P[c.u])}<div class="g"><b>@${esc(P[c.u]?.n||'rider')}</b><div>${esc(c.x)}</div></div></div>`).join(''):'<p style="color:var(--mu);padding:8px 0">No comments yet.</p>'}
+function dareSheet(id){const fr=fOk();const s=S.find(x=>x.id===id);sheet(`<h2 style="margin-bottom:10px">Challenge a friend</h2>${fr.length?fr.map(f=>{const o=oth(f);return`<div class="row h" data-a="dareto" data-id="${esc(o)}" data-s="${esc(id)}">${av(P[o])}<div class="g"><b>@${esc(P[o]?.n||'rider')}</b><small>${esc(s?.tag||'')} · tap to send the dare</small></div><span>⚡</span></div>`}).join(''):'<p style="color:var(--mu)">Add friends first (Profile).</p>'}`)}
+
+/* ---------- Chat ---------- */
+K.chat=()=>chatWith?`<div class="hd" style="margin:0;padding:10px 12px;background:var(--sf)"><button data-a="back" style="font-size:22px">←</button>${av(P[chatWith])}<b class="g" style="flex:1;padding-left:4px">@${esc(P[chatWith]?.n||'rider')}</b></div>`+
+ '<div style="display:flex;flex-direction:column;height:calc(100% - 66px)"><div class="ml" id="ml"></div><div class="cp"><button data-a="eph" id="eb" style="font-size:22px;opacity:.5">👻</button><button data-a="dsh" style="font-size:22px">⚡</button><input class="inp" id="mi" maxlength="500" placeholder="Message"><button class="btn s" data-a="msend">Send</button></div></div>':
+ `<div class="pg"><div class="hd"><h2>Chat</h2></div><div id="cl2"></div></div>${pbtn}`;
+R.chat=()=>{if(chatWith){const ml=$('#ml');if(!ml)return;const a=M.filter(m=>m.p===pair(uid,chatWith)),bot=ml.scrollTop+ml.clientHeight>=ml.scrollHeight-40;
+  ml.innerHTML=a.map(m=>{const mine=m.f===uid,c='b'+(mine?' me':'');
+    if(m.eph)return mine?`<div class="${c}">👻 ${m.ty==='vid'?'Video':'Message'} (gone once viewed)</div>`:`<button class="b ph" data-a="view" data-id="${m.id}">👻 Tap to view</button>`;
+    if(m.ty==='dare')return`<div class="${c} dr">⚡ <b>DARE:</b> ${esc(m.x)}</div>`;
+    if(m.ty==='share'){const s=S.find(x=>x.id===m.sid);return`<button class="${c} ph" data-a="watch" data-id="${esc(m.sid)}">🔥 ${esc(s?s.tag+' · '+(s.cap||'Watch this Reel'):'Send removed')}${m.x?'<br>'+esc(m.x):''}</button>`}
+    if(m.ty==='vid')return`<div class="${c}"><video src="${esc(surl(m.url))}" controls playsinline style="max-width:100%;border-radius:10px"></video></div>`;
+    return`<div class="${c}">${esc(m.x)}</div>`}).join('');
+  if(bot)ml.scrollTop=ml.scrollHeight;
+  a.filter(m=>m.to===uid&&!m.seen&&!m.eph).forEach(m=>db.doc('msgs/'+m.id).update({seen:true}).catch(()=>{}));return}
+  const l=$('#cl2');if(!l)return;const fr=fOk();
+  l.innerHTML=fr.length?fr.map(f=>{const o=oth(f),a=M.filter(m=>m.p===pair(uid,o)),la=a[a.length-1],un=a.filter(m=>m.to===uid&&!m.seen).length;
+   return`<div class="row h" data-a="open" data-id="${esc(o)}">${av(P[o])}<div class="g"><b>@${esc(P[o]?.n||'rider')}</b><small>${la?(la.eph?'👻 Disappearing':la.ty==='dare'?'⚡ Dare':la.ty==='share'?'🔥 Shared a Reel':la.ty==='vid'?'🎥 Video':esc(la.x)):'Say something'}</small></div>${un?`<span class="dot">${un}</span>`:''}</div>`}).join(''):'<div class="card" style="text-align:center">No friends yet.<br><br><button class="btn" data-a="prof">Find friends</button></div>'};
+function sendMsg(o,to){to=to||chatWith;return db.doc('msgs/'+rid()).set({p:pair(uid,to),f:uid,to,t:now(),seen:false,...o}).catch(()=>toast('Send failed'))}
+function viewEph(id){const m=M.find(x=>x.id===id);if(!m)return;sheet(`<p style="color:var(--mu);margin-bottom:8px">👻 Disappears when you close this</p>${m.ty==='vid'?`<video src="${esc(surl(m.url))}" controls autoplay playsinline style="width:100%;border-radius:12px"></video>`:`<div style="font-size:20px;font-weight:700">${esc(m.x)}</div>`}<button class="btn g" style="width:100%;margin-top:12px" data-a="closeeph" data-id="${id}">Close</button>`)}
+
+/* ---------- Create ---------- */
+K.create=()=>`<div class="pg"><div class="hd"><h2>Create</h2></div><div class="cam"><video id="pv" playsinline muted></video><div class="ov" id="pov" style="top:40%;font-size:24px"></div><div class="tm" id="tm" hidden>● 0:00</div></div>
+<div id="cc" style="display:flex;gap:8px;justify-content:center;margin-bottom:10px"><button class="btn o" data-a="cam">🎥 Record</button><label class="btn g" style="cursor:pointer">📁 Upload<input type="file" accept="video/*" id="fi" hidden></label></div><div id="cf"></div></div>${pbtn}`;
+R.create=()=>{const d=$('#cf');if(!d||!clip||$('#cf').dataset.on)return;d.dataset.on=1;const fr=fOk();
+  d.innerHTML=`<input class="inp" id="ot" maxlength="40" placeholder="Text overlay (optional)" style="margin-bottom:8px"><div id="tg">${TAGS.map(t=>`<span class="chip ${t===tag?'on':''}" data-a="tag" data-t="${t}">${t}</span>`).join('')}</div>
+  <input class="inp" id="cap" maxlength="140" placeholder="Caption: what are you about to try?" style="margin:4px 0 8px"><select class="inp" id="ds"><option value="">📣 Post to Reels feed</option>${fr.map(f=>`<option value="${esc(oth(f))}">💬 Send to @${esc(P[oth(f)]?.n||'rider')}</option>`).join('')}</select>
+  <label class="tw" style="margin:10px 0"><span>👻 Disappear after viewing (friends only)</span><input type="checkbox" id="ep"></label><button class="btn" data-a="post" style="width:100%">Send it 🔥</button>`};
+async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:720,height:1280},audio:true});const v=$('#pv');v.srcObject=stream;v.play();$('#cc').innerHTML='<button class="btn o" data-a="rec">⏺ Start</button><button class="btn g" data-a="nocam">Cancel</button>'}catch(e){toast('Camera blocked. Try Upload instead.')}}
+function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}rec=null}
+function toggleRec(){if(rec&&rec.state==='recording'){rec.stop();return}
+  const ch=[],mt=MediaRecorder.isTypeSupported('video/webm')?'video/webm':'video/mp4';rec=new MediaRecorder(stream,{mimeType:mt});rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  const t0=now(),iv=setInterval(()=>{const s=Math.floor((now()-t0)/1000);$('#tm').textContent='● '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=60)rec?.state==='recording'&&rec.stop()},500);
+  rec.onstop=()=>{clearInterval(iv);clip=new Blob(ch,{type:mt});const v=$('#pv');stopCam();if(!v)return;v.srcObject=null;v.src=URL.createObjectURL(clip);v.muted=true;v.loop=true;v.play();$('#tm').hidden=true;$('#cc').innerHTML='<button class="btn g" data-a="redo">↺ Retake</button>';R.create()};
+  rec.start();$('#tm').hidden=false;$('#cc').innerHTML='<button class="btn o" data-a="rec">⏹ Stop (max 60s)</button>'}
+async function post(){if(!clip)return;if(!assets)return toast('Uploads need contributor access');
+  if(clip.size>100*1048576)return toast('Clip is over 100 MB. Record a shorter one.');
+  const dest=$('#ds').value,eph=$('#ep').checked&&dest;toast('Uploading…');
+  try{let ty=(clip.type||'').split(';')[0];if(!/^video\/(mp4|webm)$/.test(ty))ty='video/mp4';const r=await assets.upload(new Blob([clip],{type:ty}));
+   if(dest)await sendMsg({ty:'vid',url:r.url,eph:!!eph},dest);
+   else await db.doc('sends/'+rid()).set({u:uid,url:r.url,tag,cap:$('#cap').value.trim(),ov:$('#ot').value.trim(),t:now()});
+   clip=null;toast(dest?'Sent 🔥':'Posted 🔥');if(dest){go('chat');chatWith=dest;go('chat')}else go('sends')}catch(e){sheet('<h2>Upload problem</h2><p style="margin-top:8px">'+esc((e&&(e.code?e.code+': ':'')+e.message)||String(e))+'</p>')}}
+/* ---------- Profile & friends ---------- */
+K.prof=()=>`<div class="pg"><div class="hd"><h2>Profile</h2><button data-a="homeback" style="font-size:24px;padding-right:0">✕</button></div>
+<div class="card row">${av(me,'width:64px;height:64px;font-size:34px')}<div class="g"><b style="font-size:18px">@${esc(me?.n)}</b><small>${fOk().length} friends</small></div></div>
+
+<div class="card"><h3>Invite &amp; Get Send It</h3><button class="btn o" style="width:100%" data-a="invite">📲 Invite &amp; Get Send It</button></div>
+<div class="card"><h3>Find friends</h3><input class="inp" id="fs" placeholder="Search username" autocomplete="off"><div id="fr"></div></div><div class="card"><h3>Your crew</h3><div id="fl"></div></div><button class="btn g" data-a="logout" style="width:100%">Log out</button></div>`;
+R.prof=()=>{const q=($('#fs')?.value||'').trim().toLowerCase(),fr=$('#fr'),fl=$('#fl');if(!fr)return;
+  const rel=new Set(myF().map(oth));fr.innerHTML=q?Object.entries(P).filter(([i,p])=>i!==uid&&!rel.has(i)&&(p.n||'').toLowerCase().includes(q)).slice(0,8).map(([i,p])=>`<div class="row">${av(p)}<div class="g"><b>@${esc(p.n)}</b></div><button class="btn s" data-a="add" data-id="${esc(i)}">Add</button></div>`).join('')||'<small style="color:var(--mu)">No one found</small>':'';
+  fl.innerHTML=myF().map(f=>{const o=oth(f),p=P[o];if(f.st==='ok')return`<div class="row">${av(p)}<div class="g"><b>@${esc(p?.n||'rider')}</b><small>Friend</small></div><button class="btn g s" data-a="rm" data-id="${f.id}">✕</button></div>`;
+   return f.from===uid?`<div class="row">${av(p)}<div class="g"><b>@${esc(p?.n||'rider')}</b><small>Request sent</small></div><button class="btn g s" data-a="rm" data-id="${f.id}">Cancel</button></div>`:`<div class="row">${av(p)}<div class="g"><b>@${esc(p?.n||'rider')}</b><small>Wants to be friends</small></div><button class="btn s" data-a="acc" data-id="${f.id}">Accept</button><button class="btn g s" data-a="rm" data-id="${f.id}">✕</button></div>`}).join('')||'<small style="color:var(--mu)">No friends yet. Search above or invite them.</small>'};
+function invite(){const url=APP_URL;let q='';try{const t=qrcode(0,'M');t.addData(url);t.make();q=t.createSvgTag({cellSize:4,margin:0})}catch(e){}
+  sheet(`<h2 style="margin-bottom:6px">Get Send It</h2><p style="color:var(--mu);margin-bottom:10px">Share this link or let a friend scan the code. On iPhone use Share → Add to Home Screen; on Android tap ⋮ → Install app.</p><div style="display:flex;gap:8px"><input class="inp" id="il" readonly value="${esc(url)}"><button class="btn s" data-a="copy">Copy</button></div><div class="qr">${q}</div>${navigator.share?'<button class="btn o" style="width:100%;margin-top:12px" data-a="nshare">Share…</button>':''}`)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const n=e.target.closest('#nav button');if(n){if(!me)return;return go(n.dataset.t)}
+  const b=e.target.closest('[data-a]');
+  if(!b){const sd=e.target.closest('.sd');if(sd&&tab==='sends')tapSend(sd,e);return}
+  const a=b.dataset.a,id=b.dataset.id;
+  const A={
+   sf:()=>{safeOff=true;$('#sf')?.remove()},mk:()=>go('create'),prof:()=>{tab='prof';chatWith=null;$('#v').innerHTML=K.prof();R.prof()},homeback:()=>go('sends'),
+   hype:()=>{const s=b.closest('.sd').dataset.id;setHype(s,!H.some(h=>h.s===s&&h.u===uid))},cm:()=>openCm(b.closest('.sd').dataset.id),ch:()=>dareSheet(b.closest('.sd').dataset.id),
+   cmsend:()=>{const i=$('#ci'),x=i.value.trim();if(!x)return;i.value='';db.doc('comments/'+rid()).set({s:cmId,u:uid,x,t:now()}).catch(()=>toast('Could not comment'))},
+   dareto:()=>{const s=S.find(x=>x.id===b.dataset.s);sendMsg({ty:'share',sid:b.dataset.s,x:'I dare you to beat this '+(s?.tag||'')+' ⚡'},id).then(()=>toast('Dare sent ⚡'));closeSheet()},
+   open:()=>{closeSheet();selPin=null;tab='chat';chatWith=id;$('#v').innerHTML=K.chat();$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==='chat'));R.chat()},back:()=>go('chat'),
+   eph:()=>{ephOn=!ephOn;b.style.opacity=ephOn?1:.5;toast(ephOn?'👻 Next message disappears':'Saved messages')},
+   msend:()=>{const i=$('#mi'),x=i.value.trim();if(!x)return;i.value='';sendMsg({ty:'text',x,eph:ephOn})},
+   dsh:()=>sheet(`<h2 style="margin-bottom:10px">Dare them</h2>${DARES.map(d=>`<span class="chip" data-a="dare" data-x="${esc(d)}">${esc(d)}</span>`).join('')}<h3 style="margin:12px 0 6px;color:var(--mu);font-size:13px">SHARE A REEL</h3>${S.slice(0,5).map(s=>`<div class="row h" data-a="shs" data-id="${esc(s.id)}">${av(P[s.u])}<div class="g"><b>${esc(s.tag)}</b><small>${esc(s.cap)}</small></div></div>`).join('')||'<small>No Reels yet</small>'}`),
+   dare:()=>{sendMsg({ty:'dare',x:b.dataset.x,eph:false});closeSheet()},shs:()=>{sendMsg({ty:'share',sid:id,x:''});closeSheet()},
+   view:()=>viewEph(id),closeeph:()=>{db.doc('msgs/'+id).delete().catch(()=>{});closeSheet()},
+   watch:()=>{focusSend=id;go('sends')},
+   cam:startCam,nocam:()=>{stopCam();$('#pv').srcObject=null;$('#cc').innerHTML='<button class="btn o" data-a="cam">🎥 Record</button>'},rec:toggleRec,redo:()=>{clip=null;go('create')},tag:()=>{tag=b.dataset.t;$$('#tg .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===tag))},post,
+   logout:()=>auth.signOut().then(()=>location.reload()),invite,copy:()=>{const i=$('#il');i.select();navigator.clipboard?.writeText(i.value).then(()=>toast('Link copied'),()=>toast('Press and hold to copy'))},nshare:()=>navigator.share({title:'Send It',text:'Get Send It and try something new with me.',url:APP_URL}).catch(()=>{}),
+   add:()=>db.doc('friends/'+pair(uid,id)).set({a:uid,b:id,from:uid,st:'pending'}).then(()=>toast('Request sent')),
+   acc:()=>db.doc('friends/'+id).update({st:'ok'}),rm:()=>db.doc('friends/'+id).delete()
+  };A[a]?.()});
+document.addEventListener('input',e=>{if(e.target.id==='fs')R.prof();if(e.target.id==='ot')$('#pov').textContent=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='mi')$('[data-a=msend]').click();if(e.target.id==='ci')$('[data-a=cmsend]').click()}});
+document.addEventListener('change',e=>{if(e.target.id==='fi'&&e.target.files[0]){clip=e.target.files[0];const v=$('#pv');v.src=URL.createObjectURL(clip);v.loop=true;v.play();$('#cc').innerHTML='<button class="btn g" data-a="redo">↺ Retake</button>';R.create()}});
+</script></body></html>
