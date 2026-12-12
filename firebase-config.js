@@ -1,4 +1,4 @@
-const firebaseConfig = {
+const FIREBASE_CONFIG = {
 apiKey: "AIzaSyBrHImE4-Gg5sKFJllaXxsdlxqwRw4tpwE",
 authDomain: "send-it-925db.firebaseapp.com",
 projectId: "send-it-925db",
